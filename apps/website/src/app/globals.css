@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --apple-green: #a3e635;
+  --card: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.1);
+  --primary: var(--apple-green);
+  --secondary: #ffffff;
+  --muted: rgba(255, 255, 255, 0.6);
+  --accent: rgba(163, 230, 53, 0.2);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "cv11", "ss01", "ss01";
+  }
+}
+
+@layer components {
+  .bg-noise {
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .bg-glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-apple-green {
+    color: var(--apple-green);
+  }
+
+  .bg-apple-green {
+    background-color: var(--apple-green);
+  }
+
+  .glow-apple-green {
+    box-shadow: 0 0 20px rgba(163, 230, 53, 0.3);
+  }
+}
+
+@keyframes fogMove {
+  0% { transform: translate(-10%, -10%) scale(1); opacity: 0.3; }
+  50% { transform: translate(10%, 5%) scale(1.1); opacity: 0.5; }
+  100% { transform: translate(-10%, -10%) scale(1); opacity: 0.3; }
+}
+
+.animate-fog {
+  animation: fogMove 20s infinite alternate ease-in-out;
+}
+
+@keyframes laserMove {
+  0% { transform: translateX(-100%) rotate(-45deg); }
+  50% { transform: translateX(100%) rotate(-45deg); }
+  100% { transform: translateX(-100%) rotate(-45deg); }
+}
+
+.animate-laser {
+  animation: laserMove 8s infinite linear;
+}

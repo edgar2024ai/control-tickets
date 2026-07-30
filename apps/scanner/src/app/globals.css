@@ -1,0 +1,61 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --primary: 120 70% 50%;
+  --muted: 240 5% 10%;
+  --border: 240 5% 15%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.8)];
+  }
+
+  .aurora-bg {
+    background: linear-gradient(45deg, #000000, #0a0a0a, #001a0a);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .aurora-bg::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(163, 230, 53, 0.1) 0%, transparent 50%);
+    animation: aurora-slow 20s linear infinite;
+    z-index: -1;
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px rgba(163, 230, 53, 0.3);
+  }
+
+  .border-glow {
+    border: 1px solid rgba(163, 230, 53, 0.3);
+    box-shadow: 0 0 15px rgba(163, 230, 53, 0.2);
+  }
+}
